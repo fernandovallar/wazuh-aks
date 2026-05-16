@@ -1,0 +1,103 @@
+namespace:
+  create: false
+  name: wazuh
+
+storageClass:
+  create: true
+  name: wazuh-storage
+  provisioner: disk.csi.azure.com
+  parameters:
+    skuName: StandardSSD_LRS
+  reclaimPolicy: Delete
+  volumeBindingMode: WaitForFirstConsumer
+  allowVolumeExpansion: true
+
+imagePullPolicy: IfNotPresent
+wazuhVersion: 4.14.5
+
+secrets:
+  indexer:
+    username: admin
+    password: SecretPassword
+  dashboard:
+    username: kibanaserver
+    password: kibanaserver
+  wazuhApi:
+    username: wazuh-wui
+    password: MyS3cr37P450r.*-
+  authdPass: password
+  clusterKey: 123a45bc67def891gh23i45jk67l8mn9
+
+indexer:
+  replicas: 1
+  image:
+    repository: wazuh/wazuh-indexer
+  service:
+    api:
+      type: LoadBalancer
+      annotations: {}
+    cluster:
+      annotations: {}
+  storage:
+    size: 10Gi
+  nodeSelector:
+    workload: wazuh-indexer
+  resources:
+    requests:
+      cpu: 250m
+      memory: 768Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi
+  javaOpts: -Xms1g -Xmx1g -Dlog4j2.formatMsgNoLookups=true
+
+manager:
+  image:
+    repository: wazuh/wazuh-manager
+  nodeSelector:
+    workload: wazuh
+  master:
+    replicas: 1
+    storage:
+      size: 10Gi
+    service:
+      type: LoadBalancer
+      annotations: {}
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+  worker:
+    replicas: 1
+    storage:
+      size: 10Gi
+    service:
+      type: LoadBalancer
+      annotations: {}
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+
+dashboard:
+  replicas: 1
+  image:
+    repository: wazuh/wazuh-dashboard
+  nodeSelector:
+    workload: wazuh
+  service:
+    type: LoadBalancer
+    annotations: {}
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: 400m
+      memory: 2Gi

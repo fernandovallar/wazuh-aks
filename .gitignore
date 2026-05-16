@@ -1,0 +1,32 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local env/secrets
+.env
+.env.*
+!.env.example
+*.secret.yaml
+*.secrets.yaml
+secrets.yaml
+*-secret.yaml
+
+# Keys/certs - be careful with Wazuh generated certs
+*.key
+*.pfx
+*.p12
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

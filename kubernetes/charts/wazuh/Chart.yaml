@@ -1,0 +1,6 @@
+apiVersion: v2
+name: wazuh
+description: Helm chart adapted from the official Wazuh Kubernetes manifests for AKS study deployments.
+type: application
+version: 0.1.0
+appVersion: "4.14.5"
